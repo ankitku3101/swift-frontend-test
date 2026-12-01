@@ -27,8 +27,11 @@ export default function OptionPicker({ options, placeholder, value, onChange }: 
             onClick={() => onChange(option.key)}
             className={`m-[5px] h-[86px] w-full py-[5px] text-center ${option.key === value ? 'border border-accent' : ''}`}
           >
-            <img src={option.logo} alt={option.name} className="inline h-10 max-w-none align-baseline" />
-            <p className="mt-4 mb-0 text-xs">{option.name}</p>
+            {/* Full-height block: buttons centre content vertically, the reference tiles don't */}
+            <span className="block h-full">
+              <img src={option.logo} alt={option.name} className="inline h-10 max-w-none align-baseline" />
+              <p className="mt-4 mb-0 text-xs">{option.name}</p>
+            </span>
           </button>
         ))}
       </div>
